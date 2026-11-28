@@ -1,0 +1,10 @@
+/* Cross-fade the real scene preview into the loaded WebGL reference. */
+.model-poster{pointer-events:none;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.model-poster.loaded{display:block;opacity:0}
+:is(#canvas-host,#raw-canvas-host){opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+.model-panel.is-model-ready :is(#canvas-host,#raw-canvas-host){opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .model-poster,:is(#canvas-host,#raw-canvas-host){transition:none}
+}

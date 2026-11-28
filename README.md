@@ -40,6 +40,8 @@ python -m http.server 4174 --bind 127.0.0.1
 
 `.github/workflows/pages.yml` 只上传网页、脚本、样式和素材，维护文档不会出现在部署根目录。工作流仅允许手动运行，推送代码不会自动上线。若改用其他仓库名或自定义域名，同步修改 `index.html` 的 canonical/Open Graph 地址以及 `robots.txt` 和 `sitemap.xml`。
 
+Sat3D-Bench 的公开展示资源位于 `Sat3D-Bench/`，由本仓库一同发布到 <https://geox-research.github.io/Sat3D-Bench/>。只同步项目的当前静态页面，不包含论文 PDF 或项目仓库的 Git 历史；项目源仓库保持私有。更新项目页时，先检查本地预览，再同步静态文件并手动发布。
+
 ## 交互与可访问性
 
 研究方向支持鼠标、触屏及键盘左右方向键、Home、End。移动导航支持 Escape 关闭。提供跳转正文链接、可见键盘焦点、图片替代文本及减少动态效果偏好支持。禁用 JavaScript 时四个研究方向全部展示。

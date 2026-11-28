@@ -1,0 +1,64 @@
+/* Black-and-white preview theme. The blue base remains in style.css. */
+:root{color-scheme:dark}
+body{background:#080808;color:#f3f3f3}
+::selection{background:#eee;color:#111}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline-color:#eee}
+.site-header{background:#080808ed;border-color:#282828}
+.brand-icon,.hero h1 span,.header-paper{color:#f5f5f5}
+.brand-light,.site-header nav a,.language{color:#b2b2b2}
+.site-header nav a:hover,.language:hover{color:#fff}
+.eyebrow,.authors,.stats span,.live-badge,.side-note,.section-intro,.table-source,.finding-kicker,.finding-row p,.table-footnote,.analysis-block p,.dataset-details span,.closing p,footer p,footer>a:last-child{color:#a1a1a1}
+.hero-title,.abstract-copy>p{color:#c4c4c4}
+.green-dot{background:#eee;box-shadow:0 0 0 3px #ffffff13}
+.button{border-color:#414141;color:#eee;background:transparent}
+.button:hover{background:#202020}
+.button.primary{background:#f0f0f0;border-color:#f0f0f0;color:#111}
+.button.primary:hover{background:#d7d7d7;border-color:#d7d7d7}
+.stats,.stats>div,.research-note,.metric-groups article,.finding-row article,footer{border-color:#303030}
+.explorer{background:#111;color:#e1e1e1;border-color:#383838;box-shadow:0 18px 45px #0006}
+.scene-heading>span:first-child,.scene-heading>span:last-child,.icon-button{color:#bababa}
+.scene-heading h3{color:#f4f4f4}
+.satellite-panel{background:#0b0b0b}
+.label-dot,.label-dot.green{background:#eee}
+.input-caption,.viewer-hint,.reference-tag,.mesh-info{color:#a2a2a2}
+.image-actions{background:#101010bd;color:#c4c4c4}
+.image-actions button{color:#ddd}
+.model-panel{background:radial-gradient(ellipse at 50% 45%,#292929,#111 75%)}
+.model-status{background:#101010da;color:#eee}
+.round-button{background:#171717b3;color:#d5d5d5}
+.round-button:hover,.round-button[aria-pressed=true]{color:#fff;background:#3b3b3b}
+.view-tabs button{color:#aaa}
+.view-tabs button.active{background:#ffffff19;color:#fff}
+.scene-card:hover{background:#1d1d1d}
+.scene-card.active{background:#252525;border-color:#a8a8a8}
+.scene-card img{background:#202020}
+.scene-card .thumb-label{color:#d3d3d3}
+.scene-card .thumb-label span,.scene-card small,.explorer-caption{color:#a1a1a1}
+.abstract-language button{color:#aaa}
+.abstract-language button.active{background:#292929;color:#fff}
+.research-note>span,.research-note p{color:#ddd}
+.method-section,.dataset-section{background:#101010;border-color:#292929}
+.step-no{color:#c2c2c2;border-color:#444}
+.pipeline p{color:#aaa}
+.flow-arrow{color:#888}
+.metric-code,.geometry-code{background:#282828;color:#e1e1e1}
+.metric-groups p,.metric-groups strong{color:#b2b2b2}
+.paper-figure,.analysis-block figure{background:#151515;border-color:#333}
+figcaption{color:#a5a5a5}
+.finding-row strong,.finding-row strong small{color:#e5e5e5}
+.recall-chart>div{color:#c4c4c4}
+.recall-chart i{background:linear-gradient(90deg,#e3e3e3 var(--bar),#2c2c2c var(--bar))}
+.recall-chart>div:nth-child(2) i{background:linear-gradient(90deg,#949494 var(--bar),#2c2c2c var(--bar))}
+.dataset-details strong{color:#ddd}
+.compare-panel{background:#111}
+.wipe-line{background:#eee}
+.wipe-line span{background:#eee;color:#111}
+.compare-panel:focus-within{outline-color:#eee}
+.wipe-label{background:#101010bd;color:#eee}
+.paper-table-figure{background:#151515;border-color:#353535}
+.paper-table-toolbar{background:#191919;color:#bcbcbc;border-color:#353535}
+.paper-table-toolbar a{color:#f2f2f2}
+.paper-table-scroll{background:#fff;scrollbar-color:#8f8f8f #ededed;color-scheme:light}
+.paper-table-figure figcaption{background:#151515;color:#aaa;padding-top:17px}
+.table-footnote{color:#aaa}
+.noscript{background:#191919;color:#eee}

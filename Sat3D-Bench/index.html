@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Sat3D-Bench: Benchmarking Large-Scale 3D Scene Generation from a Single Satellite Image. Explore 10 real satellite-image and textured-3D scene pairs.">
+  <title>Sat3D-Bench: Benchmarking Large-Scale 3D Scene Generation from a Single Satellite Image</title>
+  <link rel="icon" href="./assets/brand-logo.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./theme-dark.css">
+  <link rel="stylesheet" href="./typography.css?v=20261128-demo-spacing">
+  <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./data-page.css">
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+  <script src="./data/scenes.js" defer></script>
+  <script src="./data/raw-scenes.js" defer></script>
+  <script type="module" src="./app.js?v=20261128-local-preview"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="Sat3D-Bench home"><img class="brand-logo" src="./assets/brand-logo.png" alt="" width="40" height="40"><span>Sat3D-Bench</span></a>
+    <nav aria-label="Main navigation"><a href="#explore" data-i18n="navExplore">Explore</a><a href="#abstract" data-i18n="navResearch">Research</a><a href="#experiments" data-i18n="navResults">Experiments</a></nav>
+    <div class="header-actions"><button id="language" class="language" aria-label="Switch language">中文</button></div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="eyebrow"><span class="green-dot"></span> SINGLE-IMAGE · URBAN-SCALE · 3D GENERATION</div>
+      <h1>Sat3D-Bench: Benchmarking Large-Scale 3D Scene Generation from a Single Satellite Image</h1>
+      <p class="authors">Congyi Fan<sup>1</sup>, Dezhi Zhu<sup>1</sup>, Youtian Lin<sup>2</sup>, Xuanjia Zhao<sup>3</sup>,<br>Pengming Feng<sup>4</sup>, Guangjun He<sup>4</sup>, Haiwei Pan<sup>1</sup>, Jian Guan<sup>1*</sup></p>
+      <div class="affiliations"><span><sup>1</sup> Harbin Engineering University</span><span><sup>2</sup> Nanjing University</span><span><sup>3</sup> University of Surrey</span><span><sup>4</sup> State Key Laboratory of Space Information System and Integrated Application</span></div>
+      <div class="resource-links"><a class="button primary" href="#explore"><span data-i18n="exploreButton">Explore Demo</span><span>↓</span></a></div>
+      <div class="stats" aria-label="Benchmark statistics"><div><strong>550</strong><span data-i18n="pairedScenes">paired scenes</span></div><div><strong>29</strong><span data-i18n="cities">cities · 5 continents</span></div><div><strong>100–1,000 <small>m</small></strong><span data-i18n="sceneExtents">scene extents</span></div><div><strong>22 <small>×</small> 11</strong><span data-i18n="methodsMetrics">methods × metrics</span></div></div>
+    </section>
+
+
+
+    <section class="abstract-section container section-space" id="abstract">
+      <div class="section-side"><div class="eyebrow">01 / THE RESEARCH</div><h2 data-i18n="abstractHeading">We define large-scale textured 3D urban scene generation from a single satellite image and establish Sat3D-Bench for comprehensive evaluation.</h2><p class="side-note" data-i18n="abstractAside">A common foundation for evaluating appearance, surface completeness, and relative vertical structure.</p></div>
+      <div class="abstract-copy"><h3 data-i18n="abstractTitle">Abstract</h3><p id="abstract-text"></p></div>
+    </section>
+
+    <section class="method-section section-space" id="framework"><div class="container"><div class="section-top"><div><div class="eyebrow">02 / THE BENCHMARK</div><h2 data-i18n="frameworkHeading">Sat3D-Bench provides a unified benchmark for evaluating the appearance quality and geometry fidelity of satellite-to-3D scene generation.</h2></div></div><p class="section-intro" data-i18n="frameworkIntro">Paired urban references connect a single satellite observation to a common evaluation protocol.</p>
+      <div class="pipeline"><div><span class="step-no">01</span><h3 data-i18n="pipeline1">A single satellite image</h3><p data-i18n="pipeline1Text">The same overhead input conditions each generation method.</p></div><span class="flow-arrow">→</span><div><span class="step-no">02</span><h3 data-i18n="pipeline2">Generate & normalize</h3><p data-i18n="pipeline2Text">Prediction and reference are independently normalized in a common scene space.</p></div><span class="flow-arrow">→</span><div><span class="step-no">03</span><h3 data-i18n="pipeline3">Observe & evaluate</h3><p data-i18n="pipeline3Text">We jointly evaluate generated scene quality using 11 complementary metrics across Appearance Quality (AQ) and Geometry Fidelity (GF).</p></div></div>
+      <figure class="paper-figure"><img src="./assets/paper/framework.webp" alt="Figure 2 from the paper: benchmark overview, representation adapter, appearance and geometry metrics" loading="lazy"></figure>
+    </div></section>
+
+    <section class="curation-section container section-space" id="data-curation" aria-labelledby="curation-heading">
+      <div class="section-top"><div><div class="eyebrow">03 / DATA COLLECTION &amp; CURATION</div><h2 id="curation-heading" data-i18n="curationHeading">We curate 550 high-quality evaluation pairs from approximately 56K candidate scenes.</h2></div></div>
+      <div class="curation-layout"><figure class="paper-figure curation-figure"><a href="./assets/paper/data-curation.png" target="_blank" rel="noopener"><img src="./assets/paper/data-curation.png" width="2230" height="2390" alt="Figure 3: original Sat3D-Bench scene acquisition, image–3D pairing, and manual quality assessment pipeline" loading="lazy"></a><figcaption data-i18n="curationCaption">Figure 3. Sat3D-Bench collection and curation pipeline. Starting from 56K registered image–3D pairs, we curate 550 high-quality evaluation pairs through urban-scene selection and quality checks.</figcaption></figure><div class="curation-copy"><p data-i18n="curation_overview">Sat3D-Bench comprises 550 high-quality evaluation pairs curated from approximately 56K candidate 3D scenes. These pairs span 29 cities across five continents. As shown in Figure 3, dataset construction consists of scene acquisition, image–3D pairing, and quality assessment. Figure 4 illustrates their layouts, appearance, and vertical structure.</p><h3 data-i18n="curation_acquisition_heading">Scene Acquisition and Pairing</h3><p data-i18n="curation_acquisition">Candidate scenes are obtained through photogrammetric reconstruction from oblique aerial imagery [14, 38], manual modeling with Blender [1], and geospatial data-assisted construction with Blosm [52]. Initial screening yields approximately 56K candidate scenes. Geospatial metadata supports retrieval of the corresponding overhead imagery, followed by spatial registration and pair-matching checks. Crop extent is retained for scale-based analysis.</p><h3 data-i18n="curation_quality_control_heading">Reference Quality Control</h3><p data-i18n="curation_quality_control">Quality control checks the usability of each reference and its correspondence with the paired image. Automated checks cover file readability, finite coordinates, texture availability, crop extent, and raster validity. Manual review examines scene coverage, truncated structures, texture quality, and image–scene correspondence. Candidates are retained, rejected, or corrected, with corrected samples undergoing the same review to form the final 550 evaluation pairs. Source identifiers, attribution, and applicable licenses are recorded in the release metadata.</p></div></div>
+      <p class="release-note" data-i18n="releaseNote">Benchmark data will be open-sourced upon paper acceptance.</p>
+    </section>
+
+    <section class="explore-section container section-space" id="explore" aria-labelledby="explore-heading">
+      <div class="section-top"><div><div class="eyebrow">04 / HIGH-QUALITY PAIRS</div><h2 id="explore-heading" data-i18n="exploreHeading">550 High-Quality Image–3D Scene Pairs Curated from 56K Candidates</h2></div></div>
+      <div class="explorer" id="explorer">
+        <div class="explorer-toolbar"><div class="scene-heading"><span id="scene-number">01 / 10</span><h3 id="scene-city">Manhattan</h3></div><div class="toolbar-buttons"><button id="previous" class="icon-button" aria-label="Previous scene">←</button><button id="next" class="icon-button" aria-label="Next scene">→</button></div></div>
+        <div class="viewer-body" id="viewer-body">
+          <div class="satellite-panel"><div class="panel-label"><span class="label-dot"></span><span data-i18n="satelliteInput">SATELLITE INPUT</span></div><div class="image-viewport" id="satellite-viewport" tabindex="0" aria-label="Satellite image. Scroll to zoom and drag to pan."><img id="satellite-image" alt="Paired satellite image" draggable="false"><div class="image-grid"></div></div><div class="image-actions"><button id="image-zoom-out" aria-label="Zoom satellite out">−</button><span id="image-zoom-level">1.0×</span><button id="image-zoom-in" aria-label="Zoom satellite in">+</button><button id="image-reset" aria-label="Reset satellite view">↺</button></div></div>
+          <div class="model-panel" id="model-panel"><div class="panel-label"><span class="label-dot green"></span><span id="model-label" data-i18n="referenceLabel">TEXTURED 3D REFERENCE</span></div><img class="model-poster" id="model-poster" alt="Preview of the textured 3D reference"><div id="canvas-host" aria-label="Interactive 3D reference. Drag to orbit, scroll to zoom, right-drag to pan."></div><div class="model-status" id="model-status" role="status">Loading 3D scene…</div><div class="model-tools"><button id="auto-rotate" class="round-button" aria-label="Toggle automatic rotation" aria-pressed="false">▶</button><button id="reset-camera" class="round-button" aria-label="Reset camera">↺</button><button id="top-camera" class="round-button" aria-label="Top view">⊤</button></div><span class="reference-tag" data-i18n="referenceTag">REFERENCE ASSET</span></div>
+        </div>
+        <div class="explorer-bottom"><div class="view-tabs" role="group" aria-label="Reference visualization"><button data-view="texture" class="active" aria-pressed="true" data-i18n="texture">Texture</button><button data-view="geometry" aria-pressed="false" data-i18n="geometry">Geometry</button><button data-view="normal" aria-pressed="false" data-i18n="normals">Normals</button></div></div>
+      </div>
+      <div class="scene-strip" id="scene-strip" role="group" aria-label="Choose one of 10 paired scenes"></div>
+    </section>
+
+    <section class="explore-section container section-space" id="raw-explore" aria-labelledby="raw-explore-heading">
+      <div class="section-top"><div><div class="eyebrow">05 / RAW SCENES</div><h2 id="raw-explore-heading" data-i18n="rawHeading">Filtered-Out Low-Quality Data</h2></div></div>
+      <p class="section-intro" data-i18n="rawCriteria">Samples with insufficient urban structure, missing or truncated geometry, blurred or missing textures, or mismatched satellite images and 3D scenes are unsuitable as high-quality references for urban scene generation evaluation.</p>
+      <div class="explorer" id="raw-explorer">
+        <div class="explorer-toolbar"><div class="scene-heading"><span id="raw-scene-number">01 / 10</span><h3 id="raw-scene-city">Raw scene</h3></div><div class="toolbar-buttons"><button id="raw-previous" class="icon-button" aria-label="Previous scene">←</button><button id="raw-next" class="icon-button" aria-label="Next scene">→</button></div></div>
+        <div class="viewer-body" id="raw-viewer-body">
+          <div class="satellite-panel"><div class="panel-label"><span class="label-dot"></span><span data-i18n="satelliteInput">SATELLITE INPUT</span></div><div class="image-viewport" id="raw-satellite-viewport" tabindex="0" aria-label="Satellite image. Scroll to zoom and drag to pan."><img id="raw-satellite-image" alt="Paired satellite image" draggable="false"><div class="image-grid"></div></div><div class="image-actions"><button id="raw-image-zoom-out" aria-label="Zoom satellite out">−</button><span id="raw-image-zoom-level">1.0×</span><button id="raw-image-zoom-in" aria-label="Zoom satellite in">+</button><button id="raw-image-reset" aria-label="Reset satellite view">↺</button></div></div>
+          <div class="model-panel" id="raw-model-panel"><div class="panel-label"><span class="label-dot green"></span><span id="raw-model-label" >RAW 3D SCENE</span></div><img class="model-poster" id="raw-model-poster" alt="Preview of the raw 3D scene"><div id="raw-canvas-host" aria-label="Interactive raw 3D scene. Drag to orbit, scroll to zoom, right-drag to pan."></div><div class="model-status" id="raw-model-status" role="status">Loading 3D scene…</div><div class="model-tools"><button id="raw-auto-rotate" class="round-button" aria-label="Toggle automatic rotation" aria-pressed="false">▶</button><button id="raw-reset-camera" class="round-button" aria-label="Reset camera">↺</button><button id="raw-top-camera" class="round-button" aria-label="Top view">⊤</button></div><span class="reference-tag" >RAW ASSET</span></div>
+        </div>
+        <div class="explorer-bottom"><div class="view-tabs" role="group" aria-label="Reference visualization"><button data-view="texture" class="active" aria-pressed="true" data-i18n="texture">Texture</button><button data-view="geometry" aria-pressed="false" data-i18n="geometry">Geometry</button><button data-view="normal" aria-pressed="false" data-i18n="normals">Normals</button></div></div>
+      </div>
+      <p class="quality-note" id="raw-quality-note"></p>
+      <div class="scene-strip" id="raw-scene-strip" role="group" aria-label="Choose one of 10 raw scenes"></div>
+    </section>
+
+    <section class="container section-space" id="experiments"><div class="section-top"><div><div class="eyebrow">06 / EXPERIMENTS</div><h2 data-i18n="experimentsHeading">Where do current methods stand?</h2></div></div><p class="section-intro" data-i18n="experimentsIntro">The original Table 2 from the paper compares 22 methods across 11 metrics.</p>
+      <div class="finding-row"><article><span class="finding-kicker" data-i18n="finding1Kicker">REFERENCE APPEARANCE</span><strong>12.28 <small>PSNR ↑</small></strong><h3>Sat3DGen</h3><p data-i18n="finding1Text">The highest reported PSNR across all 22 methods.</p></article><article><span class="finding-kicker" data-i18n="finding2Kicker">SURFACE COVERAGE</span><strong>0.333 <small>Recall ↑</small></strong><h3>Sat2Density</h3><p data-i18n="finding2Text">The highest recall, despite sharing NCD = 0.042 with Sat3DGen.</p></article><article><span class="finding-kicker" data-i18n="finding3Kicker">SURFACE MATCHING</span><strong>0.193 <small>F-score ↑</small></strong><h3>Extend3D</h3><p data-i18n="finding3Text">The strongest surface matching in the reported comparison.</p></article></div>
+      <figure class="paper-table-figure">
+        <div class="paper-table-toolbar"><span>22 METHODS × 11 METRICS</span></div>
+        <div class="paper-table-scroll" tabindex="0" aria-label="Original Table 2 screenshot"><div class="paper-table-image"><img src="./assets/paper/table-2.png" width="2520" height="1845" alt="Original Table 2 from page 7 of the paper, including all 22 methods, 11 metrics, and original bold and underlined annotations" loading="lazy"></div></div>
+
+      </figure>
+      <div class="table-footnote"><p data-i18n="subsetNote">Scene-wise means; image metrics average 13 views per scene.</p></div>
+      <div class="analysis-block"><figure><a href="./assets/paper/complexity-results.png" target="_blank" rel="noopener"><img src="./assets/paper/complexity-results.png" width="1696" height="2840" alt="Figure 7: original overall scores of all 22 methods across scene complexity and scale" loading="lazy"></a><figcaption data-i18n="heatmapCaption">Figure 7. Overall scores across scene complexity and scale. Each cell averages 11 metrics normalized to [0, 100] using shared mappings following WorldScore [11]. Higher is better. See supplementary material for normalization details.</figcaption></figure><div class="analysis-source"><h3 data-i18n="analysisSourceHeading">Three key findings from the benchmark evaluation.</h3><ol class="analysis-points"><li><p class="analysis-takeaway"><strong data-i18n="analysisConclusion1">Figure 7 further shows generally lower overall scores for high-complexity scenes, while performance trends across scene scales differ even within the same method category.</strong></p><p data-i18n="analysisPoint1">Extend3D [71] obtains the highest overall score in every complexity and scale group in Figure 7. TRELLIS [62] and Extend3D obtain higher scores for large-scale scenes than for small-scale scenes, whereas InstantMesh and WonderWorld [72] show the opposite trend.</p></li><li><p class="analysis-takeaway"><strong data-i18n="analysisConclusion2">Better visual quality, reference appearance, or global input–shape alignment does not necessarily coincide with better geometric fidelity.</strong></p><p data-i18n="analysisPoint2">Among satellite-to-3D methods, Sat3DGen [43] achieves better reference appearance than Sat2Density [40], whereas Sat2Density attains higher Q-Align-I, F-score, and Recall. Among general image-to-3D and scene and world generation methods, TRELLIS [62] and SceneGen [36] achieve the highest Uni3D-I and ULIP-I scores, respectively, while Extend3D [71] outperforms both in reference appearance, surface matching, and relative elevation.</p></li><li><p class="analysis-takeaway"><strong data-i18n="analysisConclusion3">The geometric results in Table 2 show that average error alone does not fully characterize accurate scene recovery.</strong></p><p data-i18n="analysisPoint3">Sat2Density [40] and Sat3DGen [43] share a reported NCD of 0.042, but their Recall values are 0.333 and 0.124, respectively, indicating different reference-surface coverage despite similar mean distances. Likewise, TRELLIS [62] achieves lower AbsRel than Sat3DGen but also lower δ₁, indicating smaller average relative elevation error but a lower proportion of accurately recovered heights. These comparisons support jointly reporting average errors, surface coverage, and elevation accuracy.</p></li></ol></div></div>
+    </section>
+
+    <section class="dataset-section section-space"><div class="container"><div class="section-top"><div><div class="eyebrow">07 / THE DATASET</div><h2 data-i18n="datasetHeading">Urban scenes, in all their variety.</h2></div><span class="table-source">≈56K → 550</span></div><p class="section-intro" data-i18n="datasetIntro">Curated from approximately 56,000 candidate 3D scenes, with automated checks and manual review of geometry, texture, and image–scene correspondence.</p><p class="release-note" data-i18n="releaseNote">Benchmark data will be open-sourced upon paper acceptance.</p><figure class="paper-figure scene-figure"><img src="./assets/paper/scenes.webp" alt="Figure 4: six benchmark scenes showing satellite images, textured models, normals, geometry, and elevation" loading="lazy"></figure></div></section>
+    <section class="closing container"><div><div class="eyebrow">EXPLORE THE RESEARCH</div><h2 data-i18n="closingHeading">Toward faithful urban 3D generation.</h2></div></section>
+  </main>
+  <footer class="container"><a class="wordmark" href="#">Sat3D-Bench</a><p data-i18n="footerText">Benchmark data will be open-sourced upon paper acceptance.</p><a href="#" data-i18n="backTop">Back to top ↑</a></footer>
+  <noscript><p class="noscript">Enable JavaScript to use the interactive scene explorer.</p></noscript>
+</body>
+</html>
