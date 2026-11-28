@@ -9,13 +9,13 @@
   <link rel="icon" href="./assets/brand-logo.png" type="image/png">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./theme-dark.css">
-  <link rel="stylesheet" href="./typography.css?v=20261128-demo-spacing">
+  <link rel="stylesheet" href="./typography.css?v=20261128-chart-preview">
   <link rel="stylesheet" href="./motion.css">
   <link rel="stylesheet" href="./data-page.css">
   <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
   <script src="./data/scenes.js" defer></script>
   <script src="./data/raw-scenes.js" defer></script>
-  <script type="module" src="./app.js?v=20261128-local-preview"></script>
+  <script type="module" src="./app.js?v=20261128-chart-preview"></script>
 </head>
 <body>
   <header class="site-header">
@@ -32,6 +32,13 @@
       <div class="affiliations"><span><sup>1</sup> Harbin Engineering University</span><span><sup>2</sup> Nanjing University</span><span><sup>3</sup> University of Surrey</span><span><sup>4</sup> State Key Laboratory of Space Information System and Integrated Application</span></div>
       <div class="resource-links"><a class="button primary" href="#explore"><span data-i18n="exploreButton">Explore Demo</span><span>↓</span></a></div>
       <div class="stats" aria-label="Benchmark statistics"><div><strong>550</strong><span data-i18n="pairedScenes">paired scenes</span></div><div><strong>29</strong><span data-i18n="cities">cities · 5 continents</span></div><div><strong>100–1,000 <small>m</small></strong><span data-i18n="sceneExtents">scene extents</span></div><div><strong>22 <small>×</small> 11</strong><span data-i18n="methodsMetrics">methods × metrics</span></div></div>
+      <figure class="benchmark-overview" id="overall-scores">
+        <div class="benchmark-overview-scroll" tabindex="0" aria-label="Overall scores chart; scroll horizontally on small screens">
+          <a href="./assets/paper/overall-scores.svg" target="_blank" rel="noopener">
+            <img src="./assets/paper/overall-scores.svg" width="560" height="208" alt="Overall scores for 22 evaluated methods in Sat3D-Bench" decoding="async">
+          </a>
+        </div>
+      </figure>
     </section>
 
 
@@ -42,7 +49,7 @@
     </section>
 
     <section class="method-section section-space" id="framework"><div class="container"><div class="section-top"><div><div class="eyebrow">02 / THE BENCHMARK</div><h2 data-i18n="frameworkHeading">Sat3D-Bench provides a unified benchmark for evaluating the appearance quality and geometry fidelity of satellite-to-3D scene generation.</h2></div></div><p class="section-intro" data-i18n="frameworkIntro">Paired urban references connect a single satellite observation to a common evaluation protocol.</p>
-      <div class="pipeline"><div><span class="step-no">01</span><h3 data-i18n="pipeline1">A single satellite image</h3><p data-i18n="pipeline1Text">The same overhead input conditions each generation method.</p></div><span class="flow-arrow">→</span><div><span class="step-no">02</span><h3 data-i18n="pipeline2">Generate & normalize</h3><p data-i18n="pipeline2Text">Prediction and reference are independently normalized in a common scene space.</p></div><span class="flow-arrow">→</span><div><span class="step-no">03</span><h3 data-i18n="pipeline3">Observe & evaluate</h3><p data-i18n="pipeline3Text">We jointly evaluate generated scene quality using 11 complementary metrics across Appearance Quality (AQ) and Geometry Fidelity (GF).</p></div></div>
+      <div class="pipeline"><div><span class="step-no">01</span><h3 data-i18n="pipeline1">A single satellite image</h3><p data-i18n="pipeline1Text">Single satellite image</p></div><span class="flow-arrow">→</span><div><span class="step-no">02</span><h3 data-i18n="pipeline2">Generate & normalize</h3><p data-i18n="pipeline2Text">Prediction and reference are independently normalized in a common scene space.</p></div><span class="flow-arrow">→</span><div><span class="step-no">03</span><h3 data-i18n="pipeline3">Observe & evaluate</h3><p data-i18n="pipeline3Text">We jointly evaluate generated scene quality using 11 complementary metrics across Appearance Quality (AQ) and Geometry Fidelity (GF).</p></div></div>
       <figure class="paper-figure"><img src="./assets/paper/framework.webp" alt="Figure 2 from the paper: benchmark overview, representation adapter, appearance and geometry metrics" loading="lazy"></figure>
     </div></section>
 
@@ -82,12 +89,11 @@
 
     <section class="container section-space" id="experiments"><div class="section-top"><div><div class="eyebrow">06 / EXPERIMENTS</div><h2 data-i18n="experimentsHeading">Where do current methods stand?</h2></div></div><p class="section-intro" data-i18n="experimentsIntro">The original Table 2 from the paper compares 22 methods across 11 metrics.</p>
       <div class="finding-row"><article><span class="finding-kicker" data-i18n="finding1Kicker">REFERENCE APPEARANCE</span><strong>12.28 <small>PSNR ↑</small></strong><h3>Sat3DGen</h3><p data-i18n="finding1Text">The highest reported PSNR across all 22 methods.</p></article><article><span class="finding-kicker" data-i18n="finding2Kicker">SURFACE COVERAGE</span><strong>0.333 <small>Recall ↑</small></strong><h3>Sat2Density</h3><p data-i18n="finding2Text">The highest recall, despite sharing NCD = 0.042 with Sat3DGen.</p></article><article><span class="finding-kicker" data-i18n="finding3Kicker">SURFACE MATCHING</span><strong>0.193 <small>F-score ↑</small></strong><h3>Extend3D</h3><p data-i18n="finding3Text">The strongest surface matching in the reported comparison.</p></article></div>
-      <figure class="paper-table-figure">
+      <figure class="paper-table-figure" id="table-2">
         <div class="paper-table-toolbar"><span>22 METHODS × 11 METRICS</span></div>
-        <div class="paper-table-scroll" tabindex="0" aria-label="Original Table 2 screenshot"><div class="paper-table-image"><img src="./assets/paper/table-2.png" width="2520" height="1845" alt="Original Table 2 from page 7 of the paper, including all 22 methods, 11 metrics, and original bold and underlined annotations" loading="lazy"></div></div>
+        <div class="paper-table-scroll" tabindex="0" aria-label="Table 2 with overall scores"><div class="paper-table-image"><img src="./assets/paper/table-2-overall.png" width="1421" height="968" alt="Table 2 comparing 22 methods, including overall scores and 11 evaluation metrics, with original bold and underlined annotations" loading="lazy"></div></div>
 
       </figure>
-      <div class="table-footnote"><p data-i18n="subsetNote">Scene-wise means; image metrics average 13 views per scene.</p></div>
       <div class="analysis-block"><figure><a href="./assets/paper/complexity-results.png" target="_blank" rel="noopener"><img src="./assets/paper/complexity-results.png" width="1696" height="2840" alt="Figure 7: original overall scores of all 22 methods across scene complexity and scale" loading="lazy"></a><figcaption data-i18n="heatmapCaption">Figure 7. Overall scores across scene complexity and scale. Each cell averages 11 metrics normalized to [0, 100] using shared mappings following WorldScore [11]. Higher is better. See supplementary material for normalization details.</figcaption></figure><div class="analysis-source"><h3 data-i18n="analysisSourceHeading">Three key findings from the benchmark evaluation.</h3><ol class="analysis-points"><li><p class="analysis-takeaway"><strong data-i18n="analysisConclusion1">Figure 7 further shows generally lower overall scores for high-complexity scenes, while performance trends across scene scales differ even within the same method category.</strong></p><p data-i18n="analysisPoint1">Extend3D [71] obtains the highest overall score in every complexity and scale group in Figure 7. TRELLIS [62] and Extend3D obtain higher scores for large-scale scenes than for small-scale scenes, whereas InstantMesh and WonderWorld [72] show the opposite trend.</p></li><li><p class="analysis-takeaway"><strong data-i18n="analysisConclusion2">Better visual quality, reference appearance, or global input–shape alignment does not necessarily coincide with better geometric fidelity.</strong></p><p data-i18n="analysisPoint2">Among satellite-to-3D methods, Sat3DGen [43] achieves better reference appearance than Sat2Density [40], whereas Sat2Density attains higher Q-Align-I, F-score, and Recall. Among general image-to-3D and scene and world generation methods, TRELLIS [62] and SceneGen [36] achieve the highest Uni3D-I and ULIP-I scores, respectively, while Extend3D [71] outperforms both in reference appearance, surface matching, and relative elevation.</p></li><li><p class="analysis-takeaway"><strong data-i18n="analysisConclusion3">The geometric results in Table 2 show that average error alone does not fully characterize accurate scene recovery.</strong></p><p data-i18n="analysisPoint3">Sat2Density [40] and Sat3DGen [43] share a reported NCD of 0.042, but their Recall values are 0.333 and 0.124, respectively, indicating different reference-surface coverage despite similar mean distances. Likewise, TRELLIS [62] achieves lower AbsRel than Sat3DGen but also lower δ₁, indicating smaller average relative elevation error but a lower proportion of accurately recovered heights. These comparisons support jointly reporting average errors, surface coverage, and elevation accuracy.</p></li></ol></div></div>
     </section>
 
