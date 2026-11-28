@@ -15,7 +15,7 @@
   <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/examples/jsm/"}}</script>
   <script src="./data/scenes.js" defer></script>
   <script src="./data/raw-scenes.js" defer></script>
-  <script type="module" src="./app.js?v=20261128-chart-preview"></script>
+  <script type="module" src="./app.js?v=20261128-pipeline-description"></script>
 </head>
 <body>
   <header class="site-header">
@@ -49,7 +49,7 @@
     </section>
 
     <section class="method-section section-space" id="framework"><div class="container"><div class="section-top"><div><div class="eyebrow">02 / THE BENCHMARK</div><h2 data-i18n="frameworkHeading">Sat3D-Bench provides a unified benchmark for evaluating the appearance quality and geometry fidelity of satellite-to-3D scene generation.</h2></div></div><p class="section-intro" data-i18n="frameworkIntro">Paired urban references connect a single satellite observation to a common evaluation protocol.</p>
-      <div class="pipeline"><div><span class="step-no">01</span><h3 data-i18n="pipeline1">A single satellite image</h3><p data-i18n="pipeline1Text">Single satellite image</p></div><span class="flow-arrow">→</span><div><span class="step-no">02</span><h3 data-i18n="pipeline2">Generate & normalize</h3><p data-i18n="pipeline2Text">Prediction and reference are independently normalized in a common scene space.</p></div><span class="flow-arrow">→</span><div><span class="step-no">03</span><h3 data-i18n="pipeline3">Observe & evaluate</h3><p data-i18n="pipeline3Text">We jointly evaluate generated scene quality using 11 complementary metrics across Appearance Quality (AQ) and Geometry Fidelity (GF).</p></div></div>
+      <div class="pipeline"><div><span class="step-no">01</span><h3 data-i18n="pipeline1">A single satellite image</h3><p data-i18n="pipeline1Text">3D generative models use a single remote sensing image to generate a 3D scene.</p></div><span class="flow-arrow">→</span><div><span class="step-no">02</span><h3 data-i18n="pipeline2">Generate & normalize</h3><p data-i18n="pipeline2Text">Prediction and reference are independently normalized in a common scene space.</p></div><span class="flow-arrow">→</span><div><span class="step-no">03</span><h3 data-i18n="pipeline3">Observe & evaluate</h3><p data-i18n="pipeline3Text">We jointly evaluate generated scene quality using 11 complementary metrics across Appearance Quality (AQ) and Geometry Fidelity (GF).</p></div></div>
       <figure class="paper-figure"><img src="./assets/paper/framework.webp" alt="Figure 2 from the paper: benchmark overview, representation adapter, appearance and geometry metrics" loading="lazy"></figure>
     </div></section>
 
