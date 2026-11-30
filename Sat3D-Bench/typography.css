@@ -28,6 +28,7 @@ h2,.section-side h2,.closing h2,.abstract-copy h3,.analysis-block h3,
 .brand-icon{line-height:1}
 .hero>.eyebrow{letter-spacing:1px}
 .hero .resource-links{gap:14px;margin-top:32px}
+.hero .resource-links .button{min-width:166px}
 .hero .stats{padding-bottom:0}
 .benchmark-overview{margin:32px 0 0;text-align:left;scroll-margin-top:200px}
 .benchmark-overview-scroll{overflow-x:auto;border:1px solid #353535;border-radius:10px;background:#fff;color-scheme:light}
@@ -136,6 +137,7 @@ footer p{max-width:650px;line-height:1.7;margin:0}
   .affiliations{display:block}
   .affiliations>span{margin-top:5px;line-height:1.45}
   .resource-links{flex-wrap:wrap}
+  .hero .resource-links .button{min-width:140px}
   .benchmark-overview{margin-top:26px}
   .benchmark-overview a{min-width:900px}
   .hero + #abstract{margin-top:48px}
